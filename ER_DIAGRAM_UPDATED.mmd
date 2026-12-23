@@ -1,0 +1,58 @@
+erDiagram
+    USERS ||--o| CANDIDATES : creates
+    USERS ||--o| EMPLOYERS : creates
+    USERS ||--o| WALLETS : owns
+    USERS ||--o{ DEVICES : registers
+    USERS ||--o{ LOGIN_SESSIONS : starts
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o| USER_PREFERENCES : configures
+    USERS ||--o{ JOB_ALERTS : defines
+
+    CANDIDATES ||--o| CANDIDATE_PROFILES : has
+    CANDIDATES ||--o{ CANDIDATE_EDUCATION : has
+    CANDIDATES }o--o{ SKILLS : maps
+    CANDIDATES }o--o{ CERTIFICATIONS : earns
+    CANDIDATES ||--o{ APPLICATIONS : submits
+    CANDIDATES ||--o{ CONSULTANT_SHORTLISTS : appears_in
+
+    EMPLOYERS ||--o{ ORGANISATIONS : owns
+    ORGANISATIONS }o--o{ USERS : assigns_recruiters
+    ORGANISATIONS ||--o{ JOB_POSTINGS : publishes
+    ORGANISATIONS ||--o{ RECRUITERS : employs
+
+    JOB_CATEGORIES ||--o{ JOB_POSTINGS : categorises
+    JOB_POSTINGS }o--o{ SKILLS : requires
+    JOB_POSTINGS ||--o{ APPLICATIONS : receives
+    JOB_POSTINGS ||--o{ SOURCING_REQUESTS : is_sourced
+
+    APPLICATIONS ||--o{ APPLICATION_STATUS_HISTORY : records
+    APPLICATIONS ||--o{ INTERVIEWS : schedules
+    APPLICATIONS ||--o{ OFFERS : receives
+    INTERVIEW_ROUNDS ||--o{ INTERVIEWS : defines
+    INTERVIEWS ||--o| INTERVIEW_FEEDBACK : has
+    OFFERS ||--o| HIRES : creates
+
+    GIG_REQUESTS ||--o{ GIG_APPLICATIONS : receives
+    GIG_APPLICATIONS ||--o| GIG_ASSIGNMENTS : creates
+    GIG_REQUESTS ||--o{ GIG_ASSIGNMENTS : assigns
+    GIG_ASSIGNMENTS ||--o| GIG_RATINGS : receives
+
+    SUBSCRIPTION_PLANS ||--o{ SUBSCRIPTION_LICENCES : defines
+    SUBSCRIPTION_LICENCES ||--o{ LICENCE_ASSIGNMENTS : allocates
+    LICENCE_ASSIGNMENTS }o--|| USERS : assigned_to
+
+    WALLETS ||--o{ WALLET_TRANSACTIONS : records
+    WALLETS ||--o{ WALLET_LEDGER : records
+    WALLETS ||--o{ PAYMENT_TRANSACTIONS : receives
+
+    DEVICES ||--o{ LOGIN_SESSIONS : authenticates
+    LOGIN_SESSIONS }o--o{ DEVICES : maps
+
+    SOURCING_REQUESTS ||--o{ CONSULTANT_ASSIGNMENTS : assigns
+    SOURCING_REQUESTS ||--o{ CONSULTANT_SHORTLISTS : collects
+
+    USERS ||--o{ AUDIT_LOG : acts
+    USERS ||--o{ AUDIT_EVENTS : acts
+    USERS ||--o{ BLOCKED_ENTITIES : blocks
+
+    COUNTRY_LOOKUP ||--o{ LOCATION_LOOKUP : contains

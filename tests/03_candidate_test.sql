@@ -1,0 +1,13 @@
+USE job_portal;
+START TRANSACTION;
+INSERT INTO users(email, full_name, role_name, password_hash) VALUES ('candidate-test@example.com','Candidate Test','CANDIDATE','test');
+SET @candidate_user=(SELECT user_id FROM users WHERE email='candidate-test@example.com');
+INSERT INTO candidates(user_id, first_name, last_name, gender, city, registration_date) VALUES (@candidate_user,'Nila','Raj','female','Chennai','2026-02-01');
+SET @candidate=(SELECT candidate_id FROM candidates WHERE user_id=@candidate_user);
+INSERT INTO candidate_education(candidate_id, qualification, institution, completion_year) VALUES (@candidate,'B.E','Test University',2024);
+INSERT INTO candidate_profiles(candidate_id, highest_qualification, total_experience, resume_link) VALUES (@candidate,'B.E',1.0,'resume2.pdf');
+UPDATE candidates SET city='Coimbatore' WHERE candidate_id=@candidate;
+CALL assert_true((SELECT city='Coimbatore' FROM candidates WHERE candidate_id=@candidate), 'Candidate update failed');
+SELECT * FROM candidates WHERE candidate_id=@candidate;
+ROLLBACK;
+SELECT '03_candidate_test: PASS' AS test_result;

@@ -1,0 +1,15 @@
+USE job_portal;
+START TRANSACTION;
+CALL assert_true((SELECT COUNT(*) FROM candidates)>=1,'Candidate missing');
+CALL assert_true((SELECT COUNT(*) FROM employers)>=1,'Employer missing');
+CALL assert_true((SELECT COUNT(*) FROM job_postings)>=1,'Job missing');
+CALL assert_true((SELECT COUNT(*) FROM applications)>=1,'Application missing');
+CALL assert_true((SELECT COUNT(*) FROM interviews)>=1,'Interview missing');
+CALL assert_true((SELECT COUNT(*) FROM offers)>=1,'Offer missing');
+CALL assert_true((SELECT COUNT(*) FROM gig_assignments)>=1,'Gig assignment missing');
+CALL assert_true((SELECT COUNT(*) FROM licence_assignments)>=1,'Licence missing');
+CALL assert_true((SELECT COUNT(*) FROM sourcing_requests)>=1,'Sourcing missing');
+CALL assert_true((SELECT COUNT(*) FROM notifications)>=1,'Notification missing');
+CALL assert_true((SELECT COUNT(*) FROM analytics_application_summary)>=1,'Analytics missing');
+ROLLBACK;
+SELECT 'CYCLE 20 Complete End-to-End Regression Testing: PASS' AS cycle_result;

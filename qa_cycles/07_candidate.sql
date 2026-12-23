@@ -1,0 +1,11 @@
+USE job_portal;
+START TRANSACTION;
+INSERT INTO users(email,full_name,role_name,password_hash) VALUES ('qa.candidate@example.com','QA Candidate','CANDIDATE','test');
+SET @u=(SELECT user_id FROM users WHERE email='qa.candidate@example.com');
+INSERT INTO candidates(user_id,first_name,last_name,city,registration_date) VALUES (@u,'QA','Candidate','Chennai','2026-12-21');
+SET @c=(SELECT candidate_id FROM candidates WHERE user_id=@u);
+INSERT INTO candidate_profiles(candidate_id,highest_qualification,total_experience,resume_link) VALUES (@c,'B.E',2,'qa.pdf');
+INSERT INTO candidate_education(candidate_id,qualification,institution,completion_year) VALUES (@c,'B.E','QA University',2024);
+CALL assert_true((SELECT COUNT(*) FROM candidates c JOIN candidate_profiles p ON p.candidate_id=c.candidate_id WHERE c.candidate_id=@c)=1,'Candidate profile missing');
+ROLLBACK;
+SELECT 'CYCLE 07 Candidate Management Testing: PASS' AS cycle_result;

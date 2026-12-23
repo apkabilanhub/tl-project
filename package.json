@@ -1,0 +1,21 @@
+{
+  "name": "job-portal-and-recruitment-analysis-main",
+  "version": "1.0.0",
+  "description": "This project provides a MySQL database for candidate, employer, recruiter, job application, gig, wallet, subscription, device, consultant sourcing, security, and audit workflows.",
+  "main": "index.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "npm --prefix frontend test",
+    "generate:normal": "node scripts/generate_normal_jobs.js 500"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mysql2": "^3.27.0"
+  }
+}
